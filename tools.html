@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>免费在线学业风险测算、英文写作结构自检与 Rubric 复习清单生成器｜越洋课栈</title>
+<meta name="description" content="免费 30 秒交互式海外大学学习诊断工具：英国/科廷/港校/北美学业与补考规则自测、英文 Essay 结构自检打分器、粘贴 Rubric 自动生成 7 天复习清单。">
+<link rel="canonical" href="https://yueyang-academy.pages.dev/tools.html">
+<style>
+  :root{--p:#1d4ed8;--bg:#f8fafc;--card:#fff;--bd:#e2e8f0;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:#0f172a;line-height:1.65;}
+  header{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#0369a1 100%);color:#fff;padding:30px 20px;}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 18px;}
+  h1{margin:8px 0 6px;font-size:26px;}
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 18px;}
+  .tab-btn{background:#fff;border:1px solid #cbd5e1;color:#334155;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;}
+  .tab-btn.active{background:var(--p);color:#fff;border-color:var(--p);box-shadow:0 4px 12px rgba(29,78,216,.22);}
+  .panel{display:none;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:24px;box-shadow:0 3px 12px rgba(15,23,42,.04);}
+  .panel.active{display:block;}
+  .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:14px;}
+  label{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:#334155;}
+  select,input,textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:inherit;}
+  .btn{background:var(--p);color:#fff;border:none;padding:11px 22px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;}
+  .btn:hover{opacity:.92;}
+  .res-box{display:none;margin-top:18px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:18px;}
+  .chk-item{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:8px;background:#fff;cursor:pointer;}
+  .chk-item input{width:auto;margin-top:4px;}
+  .lead-gate{margin-top:24px;background:#fff;border:2px solid #0284c7;border-radius:14px;padding:22px;}
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;}
+  .b-high{background:#fee2e2;color:#b91c1c;}
+  .b-mid{background:#fef3c7;color:#b45309;}
+  .b-ok{background:#dcfce7;color:#15803d;}
+  footer{text-align:center;color:#64748b;font-size:13px;padding:24px;margin-top:32px;border-top:1px solid #e2e8f0;background:#fff;}
+</style>
+<script>
+(function(){
+  var tk = location.hostname.indexOf('github.io') !== -1 ? '5e23b9866e7046b7b86428ff4cee2bf5' : '52b49c7017234c509a675854bd99b601';
+  var s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', JSON.stringify({token: tk}));
+  document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div style="font-size:13px;"><a href="https://yueyang-academy.pages.dev/" style="color:#bae6fd;text-decoration:none;">← 返回越洋课栈 112 门公开课程指南库</a></div>
+    <h1>免费在线学术自测与复习规划工具箱</h1>
+    <div style="font-size:14px;opacity:.92;">纯浏览器本地即时运算 · 严守学术诚信 · 30 秒生成您的专属复习行动方案与公开资源清单</div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(0, this)">① 学业风险与补考规则 30 秒测算</button>
+    <button class="tab-btn" onclick="switchTab(1, this)">② 英文 Essay / Report 结构自检打分器</button>
+    <button class="tab-btn" onclick="switchTab(2, this)">③ 粘贴 Rubric 生成 7 天复习清单</button>
+  </div>
+
+  <!-- Tool 1 -->
+  <section id="p0" class="panel active">
+    <h2 style="margin-top:0;font-size:19px;">海外高校学业进度与补考/特殊情况合规自测器</h2>
+    <div class="row">
+      <div>
+        <label>所在留学地区 / 院校体系</label>
+        <select id="t1Region">
+          <option value="uk">英国高校（本科 / 硕士）</option>
+          <option value="curtin">新加坡 / 澳洲科廷大学（Trimester）</option>
+          <option value="hk">香港高校（HKBU / PolyU / CityU / CUHK / HKU）</option>
+          <option value="na">北美高校（加拿大 / 美国 Winter & Spring）</option>
+          <option value="au">澳洲八大（USYD / UNSW / Monash / UniMelb）</option>
+        </select>
+      </div>
+      <div>
+        <label>当前预估课程分数区间（百分制）</label>
+        <input id="t1Score" type="number" min="0" max="100" value="52">
+      </div>
+      <div>
+        <label>距离考核 / 交稿截止剩余天数</label>
+        <input id="t1Days" type="number" min="1" max="90" value="10">
+      </div>
+      <div>
+        <label>是否存在客观突发状况（疾病/家庭变故等）</label>
+        <select id="t1Ec">
+          <option value="no">无，正常备考/赶作业</option>
+          <option value="yes">有，且能获取正规医院/官方时间戳证明</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" onclick="runRiskCalc()">立即生成 30 秒诊断与合规行动方案</button>
+    <div id="r0" class="res-box"></div>
+  </section>
+
+  <!-- Tool 2 -->
+  <section id="p1" class="panel">
+    <h2 style="margin-top:0;font-size:19px;">英文 Essay / Report 学术结构自检打分器（10 项核心指标）</h2>
+    <p style="font-size:13px;color:#475569;margin-top:0;">对照您正在修改的英文论文初稿，勾选<strong>目前已经做到</strong>的条目，系统即时测算结构成熟度与最急需补强的失分环节：</p>
+    <div id="essayChecks"></div>
+    <button class="btn" style="margin-top:10px;" onclick="runEssayScore()">计算结构自检得分与改进建议</button>
+    <div id="r1" class="res-box"></div>
+  </section>
+
+  <!-- Tool 3 -->
+  <section id="p2" class="panel">
+    <h2 style="margin-top:0;font-size:19px;">粘贴课程 Syllabus / Rubric 文本 → 自动生成 7 天复习清单</h2>
+    <p style="font-size:13px;color:#475569;margin-top:0;">把课程公开大纲里的学习目标、评分词或技术工具关键词粘贴到下方（支持中英文混合），系统自动拆解复习动作与推荐开源教材：</p>
+    <textarea id="t3Text" rows="5" placeholder="例如：Critically evaluate corporate capital structure using DCF and WACC in Excel, test heteroskedasticity robust standard errors in RStudio, cite in APA 7th..."></textarea>
+    <div style="margin-top:10px;">
+      <button class="btn" onclick="runRubricParse()">生成专属 7 天复习自查清单</button>
+    </div>
+    <div id="r2" class="res-box"></div>
+  </section>
+
+  <!-- Unified Lead Capture Box -->
+  <section class="lead-gate">
+    <h2 style="margin:0 0 6px;font-size:19px;color:#0369a1;">把刚才的诊断结果 + 对应学科《公开复习导图》免费发到您的邮箱</h2>
+    <p style="margin:0 0 14px;font-size:14px;color:#334155;">提交后，系统将自动把您的诊断摘要与对应学科公开复习框架发送至您留下的邮箱；如需预约同专业硕博导师 1对1 概念理解答疑，可直接加教研微信 <strong>Zsngsg123</strong>。</p>
+    <form onsubmit="return submitToolLead(event)">
+      <div class="row">
+        <div>
+          <label>学校与课号（例如：UCL FINC / 科廷 ECOM1000 / UBC MATH101）*</label>
+          <input id="leadCode" type="text" required placeholder="输入学校或课号">
+        </div>
+        <div>
+          <label>接收邮箱或微信号 *</label>
+          <input id="leadContact" type="text" required placeholder="yourname@gmail.com 或微信号">
+        </div>
+      </div>
+      <label>补充说明（系统会自动附带您刚测算的诊断摘要）</label>
+      <input id="leadNote" type="text" placeholder="选填：如剩余天数、卡壳章节等">
+      <button id="leadBtn" class="btn" type="submit" style="margin-top:12px;">免费获取完整复习规划导图</button>
+      <div id="leadMsg" style="margin-top:10px;font-size:14px;display:none;"></div>
+    </form>
+  </section>
+</main>
+<footer>
+  越洋课栈 (Yueyang Academic Study Support) · 严守学术诚信的海外高校公开学习工具站<br>
+  教研答疑微信：Zsngsg123 · 联系邮箱：nmgyykz01@163.com
+</footer>
+<script>
+let lastSummary = '';
+const params = new URLSearchParams(location.search);
+if (params.get('course')) {
+  document.getElementById('leadCode').value = params.get('course');
+}
+
+function switchTab(idx, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('p' + idx).classList.add('active');
+}
+
+function runRiskCalc() {
+  const reg = document.getElementById('t1Region').value;
+  const sc = parseFloat(document.getElementById('t1Score').value || '50');
+  const days = parseInt(document.getElementById('t1Days').value || '10', 10);
+  const ec = document.getElementById('t1Ec').value;
+  let level = '', badge = 'b-ok', rules = [], plan = [];
+
+  if (sc < 45 || (sc < 50 && reg !== 'uk')) {
+    level = '高风险预警（低于常规及格线，需立即启动核心概念重构）'; badge = 'b-high';
+  } else if (sc < 60) {
+    level = '中等提分空间（处于及格/中等档，重点突破批判性论证与计算准确度）'; badge = 'b-mid';
+  } else {
+    level = '稳健进阶档（具备良好基础，可通过深化文献综合与边界检验向高分档迈进）'; badge = 'b-ok';
+  }
+
+  if (reg === 'uk') {
+    rules.push('英国高校常规及格线为本科 40% / 硕士 50%；请先查阅所在学院 Academic Regulations 确认是否存在软挂（Compensation/Condonement）条款及是否仅限非核心课。');
+    rules.push('常规补考（Resit）通常存在分数封顶（Capped at Pass）；若确有客观突发状况且持有正规时间戳医疗/官方证明，务必在规定窗口内走 Mitigating/Extenuating Circumstances 申请无上限重考（Uncapped First Sit）。');
+  } else if (reg === 'curtin') {
+    rules.push('科廷大学课程总评及格线通常为 50%，且部分核心课设有单项 Hurdle 要求；若总评落在 45–49% 边缘且按时完成了全部必需任务，考委会可能授予 X（Further Assessment）机会，具体以 Unit Outline 为准。');
+  } else if (reg === 'hk') {
+    rules.push('香港高校实行 GPA 绩点制，平时 Quiz、Group Project 与期末考试权重叠加明显，建议每门课按教学周清零概念盲区。');
+  } else if (reg === 'na') {
+    rules.push('北美 Winter 短学期压缩至 3–4 周（一天相当于常规一周进度），任何 48 小时的概念脱节都会直接影响下次 Quiz，建议采用每日错题清零法。');
+  } else {
+    rules.push('澳洲八大高权重考核常包含 Hurdle 门槛与严格的学术引用审查，请对照 Unit of Study Outline 核对各项达标线。');
+  }
+
+  if (ec === 'yes') {
+    rules.push('【重要合规提醒】请第一时间联系学校 Student Wellbeing / Academic Advisor，仅提交真实、带明确日期戳的正规证明材料，严禁触碰任何伪造材料红线。');
+  }
+
+  if (days <= 5) {
+    plan = ['第 1 天：对照 Syllabus 剔除低频细节，锁定占分最高的核心 3 个知识模块；', '第 2–3 天：独立重做教材公开例题与公式推导/代码边界测试；', '最后 2 天：对照评分标准逐项核查逻辑闭环与引用格式一致性。'];
+  } else {
+    plan = ['前 30% 时间：通读核心概念框架与公开开源教材章节，建立知识树；', '中间 50% 时间：分专题进行定量建模/代码实验/论证段落写作训练；', '最后 20% 时间：做全真限时自测与 Rubric 反向逐项核对。'];
+  }
+
+  lastSummary = `[学业自测] 地区=${reg.toUpperCase()} 预估分=${sc} 剩余=${days}天`;
+  document.getElementById('leadNote').value = lastSummary;
+  const box = document.getElementById('r0');
+  box.style.display = 'block';
+  box.innerHTML = `<div style="margin-bottom:8px;"><span class="badge ${badge}">${level}</span></div>`
+    + `<strong>1. 对应地区校规核查要点：</strong><ul>` + rules.map(x => `<li>${x}</li>`).join('') + `</ul>`
+    + `<strong>2. 剩余 ${days} 天自主复习拆解建议：</strong><ul>` + plan.map(x => `<li>${x}</li>`).join('') + `</ul>`;
+}
+
+const ESSAY_ITEMS = [
+  ['中心论点明确可争辩（Thesis Statement 不只是复述题目，而是提出清晰立场）', '在引言末句明确写出你的核心主张与论证路径，避免宽泛表态。'],
+  ['每段首句有清晰的 Topic Sentence，直接回应题目或 Rubric 评分维度', '用反向提纲检查每段第一句，删掉纯背景铺垫句，改为观点句。'],
+  ['理论定义占比控制在 20% 以内，核心篇幅用于分析与应用（避免 Too Descriptive）', '压缩教科书定义抄写，把字数腾给案例证据推演与比较分析。'],
+  ['引入了反方观点、模型局限性或边界条件（Critical Evaluation）', '在主体段加入“However / Conversely”，讨论该理论在当前案例为何可能失效。'],
+  ['核心论点均由同行评审期刊论文、官方统计或企业真实财报支撑', '替换掉维基百科/普通博客来源，补足近 5 年 Peer-reviewed Journal 证据。'],
+  ['定量/案例类作业附有数据解读、稳健性检验或敏感性分析（不止贴原始图表）', '每张图表下方用 3–5 句解释经济/商业含义及潜在异常点。'],
+  ['段落间使用逻辑衔接词形成递进，而非碎片化罗列要点', '梳理段间因果/转折/递进关系，消除列表式堆砌感。'],
+  ['结论部分对核心发现进行了综合升华，未在结论突然抛出全新未论证观点', '重写结论段：总结关键论证 → 回扣题目 → 指出研究或实践局限性。'],
+  ['严格遵守课程指定引用格式（APA 7th / Harvard / OSCOLA / IEEE），正文与参考文献表一一对应', '逐条核对文内引用年份/作者拼写与文末 Reference List 格式一致性。'],
+  ['已完成全文独立学术诚信自查，字数在规定浮动范围内（通常 ±10%）', '核对字数上限、标题格式与校方关于辅助工具使用的合规声明。']
+];
+
+(function initEssay() {
+  const wrap = document.getElementById('essayChecks');
+  wrap.innerHTML = ESSAY_ITEMS.map((it, i) => `<label class="chk-item"><input type="checkbox" id="ec_${i}"><span>${i+1}. ${it[0]}</span></label>`).join('');
+})();
+
+function runEssayScore() {
+  let done = 0; const todos = [];
+  ESSAY_ITEMS.forEach((it, i) => {
+    if (document.getElementById('ec_' + i).checked) done++;
+    else todos.push(it[1]);
+  });
+  const pct = done * 10;
+  let badge = pct >= 80 ? 'b-ok' : (pct >= 50 ? 'b-mid' : 'b-high');
+  let label = pct >= 80 ? '结构较成熟（可重点精修语言与引用细节）' : (pct >= 50 ? '中等结构（存在明显论证薄弱项，提分空间大）' : '结构待重构（建议先补齐核心论点与批判性分析再交稿）');
+  lastSummary = `[Essay自检] 结构得分=${pct}/100 待改进=${todos.length}项`;
+  document.getElementById('leadNote').value = lastSummary;
+  const box = document.getElementById('r1');
+  box.style.display = 'block';
+  box.innerHTML = `<div style="margin-bottom:8px;"><span class="badge ${badge}">当前结构成熟度：${pct} / 100 · ${label}</span></div>`
+    + (todos.length ? `<strong>优先修改动作清单（按影响权重排序）：</strong><ul>` + todos.slice(0, 6).map(x => `<li>${x}</li>`).join('') + `</ul>` : `<p>全部 10 项核心结构自查均已满足！建议交稿前通读一遍句法清晰度即可。</p>`);
+}
+
+function runRubricParse() {
+  const txt = (document.getElementById('t3Text').value || '').toLowerCase();
+  if (txt.trim().length < 8) { alert('请先粘贴一段课程大纲或评分标准关键词（至少 8 个字符）'); return; }
+  const rules = [
+    [/critical|evaluat|synthesi|argu|essay|report|literature/, '【批判性写作维度】将定义说明压缩在 15–20%，重点围绕反方视角、模型适用边界与多篇同行评审文献对比展开论述。', 'Manchester Academic Phrasebank (phrasebank.manchester.ac.uk)'],
+    [/dcf|wacc|capm|financ|valuation|portfolio|bond|option|npv/, '【金融建模维度】建立参数区与计算区分离的 Excel 模板，务必验证折现率与现金流口径一致，并补充关键假设敏感性矩阵。', 'OpenStax Principles of Finance / MIT OCW 15.401'],
+    [/econometric|regress|stata|rstudio|heterosked|robust|panel|ols|stat|anova|spss/, '【统计与计量维度】回归结果之外必须完成共线性 (VIF)、异方差 (Robust SE) 与残差诊断，并结合业务语境解释系数大小与置信区间。', 'Introduction to Econometrics with R / OpenIntro Statistics'],
+    [/python|java|c\+\+|c|algorithm|data structure|sql|database|linux|valgrind|machine learning|pytorch/, '【编程与工程维度】确保模块化函数拆分、复杂度分析准确，并在提交前用空输入/极值/大数据量自建边界测试用例。', 'MIT OCW 6.006 / Open Data Structures'],
+    [/law|contract|irac|statute|case law|tort|oscola/, '【法学案例维度】严格采用 Issue-Rule-Application-Conclusion 结构，重点辨析关键判例 Ratio Decidendi 与本案事实的异同。', 'BAILII / Oxford OSCOLA Guide'],
+    [/apa|harvard|chicago|ieee|oscola|referenc|cit/, '【引用合规维度】逐条核对正文引用与文末参考文献清单的一致性，确保所有数据与观点均有可核验学术出处。', 'Purdue OWL Citation Guides']
+  ];
+  const matched = []; const resources = [];
+  rules.forEach(([rx, tip, res]) => { if (rx.test(txt)) { matched.push(tip); resources.push(res); } });
+  if (!matched.length) {
+    matched.push('【通用核心动作】将评分标准中的最高档动作词（如 Evaluate / Justify / Compare）逐条拆解到各段落小标题中，并核对每项分值权重。');
+    resources.push('OpenStax Free Peer-Reviewed Textbooks (openstax.org)');
+  }
+  lastSummary = `[Rubric解析] 命中维度=${matched.length}项`;
+  document.getElementById('leadNote').value = lastSummary;
+  const box = document.getElementById('r2');
+  box.style.display = 'block';
+  box.innerHTML = `<strong>已自动为您拆解出 ${matched.length} 项核心提分自查动作：</strong><ul>` + matched.map(x => `<li>${x}</li>`).join('') + `</ul>`
+    + `<strong>推荐免费开源参考教材：</strong><ul>` + resources.map(x => `<li>${x}</li>`).join('') + `</ul>`
+    + `<strong>建议 7 天推进节拍：</strong> Day 1–2 拆解概念与文献/数据准备 → Day 3–5 独立完成主体计算/代码/初稿 → Day 6–7 对照上方清单反向打勾与引用核验。`;
+}
+
+async function submitToolLead(ev) {
+  ev.preventDefault();
+  const code = document.getElementById('leadCode').value.trim();
+  const contact = document.getElementById('leadContact').value.trim();
+  const note = document.getElementById('leadNote').value.trim() || lastSummary;
+  const btn = document.getElementById('leadBtn');
+  const msg = document.getElementById('leadMsg');
+  if (!code || contact.length < 4) return false;
+  btn.disabled = true; btn.textContent = '提交中...';
+  msg.style.display = 'block'; msg.style.color = '#0f172a'; msg.textContent = '正在登记您的诊断与复习导图申领...';
+  const api = (location.hostname.endsWith('pages.dev') || location.hostname.endsWith('workers.dev')) ? (location.origin + '/api/lead') : 'https://yueyang-academy.pages.dev/api/lead';
+  try {
+    const res = await fetch(api, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code, contact, note, page: location.href })
+    });
+    const data = await res.json();
+    if (res.ok && data.ok) {
+      msg.style.color = '#0369a1';
+      msg.textContent = '✅ 已登记成功！对应学科公开复习导图将发送至您留下的邮箱/微信；如需预约同专业硕博 1对1 概念答疑，可添加工作微信 Zsngsg123。';
+      document.getElementById('leadContact').value = '';
+      btn.textContent = '已登记';
+    } else { throw new Error('err'); }
+  } catch (e) {
+    msg.style.color = '#b91c1c';
+    msg.textContent = '提交遇到网络波动，您可直接发邮件至 nmgyykz01@163.com 或添加微信 Zsngsg123 获取。';
+    btn.disabled = false; btn.textContent = '重新提交';
+  }
+  return false;
+}
+</script>
+</body>
+</html>
